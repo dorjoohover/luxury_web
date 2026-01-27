@@ -20,6 +20,7 @@ import { find } from "./(api)";
 import { Product } from "@/models/product.model";
 import Link from "next/link";
 import { FeatureCard, FeatureSection } from "@/components/feature";
+import Chatbot from "@/components/chatbot";
 export default async function Home() {
   const { data, error } = await find<Product>(Api.product, {}, "public/list");
   const products = data.items;
@@ -55,6 +56,7 @@ export default async function Home() {
           </div>
         </div>
       </div>
+      <Chatbot />
       <HomeSection title="Our Benefits">
         <div className="grid grid-cols-4 md:grid-cols-12 gap-8  items-stretch">
           {homeServices.map((service, i) => {

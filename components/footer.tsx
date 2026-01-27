@@ -13,7 +13,7 @@ const links = {
 const contacts = [
   {
     Icon: Phone,
-    text: "+976 7000 0000",
+    text: "+976 9802 8888",
     href: "",
   },
   {

@@ -10,7 +10,7 @@ import {
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { Button } from "@/components/button";
-import { Mail, Phone } from "lucide-react";
+import { Lock, Mail, Phone, User } from "lucide-react";
 import { Input } from "@/components/input";
 import { login, register } from "../(api)/auth";
 import { LoginDto, RegisterDto } from "@/models";
@@ -42,7 +42,7 @@ export const LoginPage = () => {
       return;
     }
     if (selected) {
-      toast.success('Success.')
+      toast.success("Success.");
       await fetch("/api/login", {
         method: "POST",
         body: JSON.stringify({
@@ -86,20 +86,13 @@ export const LoginPage = () => {
                 setSelected(true);
               }}
             >
-              <div className="flex gap-2">
-                <Phone
-                  className={`${
-                    selected ? "text-primary" : "text-secondary-70"
-                  } text-base`}
-                />
-                <h2
-                  className={`${
-                    selected ? "text-primary" : "text-secondary-70"
-                  } font-bold `}
-                >
-                  Sign in
-                </h2>
-              </div>
+              <h2
+                className={`${
+                  selected ? "text-primary" : "text-secondary-70"
+                } font-bold text-center`}
+              >
+                Sign in
+              </h2>
             </Button>
             <Button
               variant="light"
@@ -111,43 +104,40 @@ export const LoginPage = () => {
                 setSelected(false);
               }}
             >
-              <div className="flex gap-2">
-                <Mail
-                  className={`${
-                    !selected ? "text-primary" : "text-secondary-70"
-                  } text-base`}
-                />
-                <h2
-                  className={`${
-                    !selected ? "text-primary" : "text-secondary-70"
-                  } font-bold `}
-                >
-                  Sign up
-                </h2>
-              </div>
+              <h2
+                className={`${
+                  !selected ? "text-primary" : "text-secondary-70"
+                } font-bold text-center`}
+              >
+                Sign up
+              </h2>
             </Button>
           </div>
           {selected ? (
             <div className="w-full">
               <Input
                 className="mb-4"
-                label="Email"
-                Icon={Mail}
+                label="Phone"
+                Icon={Phone}
                 name="username"
-                placeholder="+976 12345678"
+                type="tel"
+                autoComplete="username"
+                placeholder="+976 98028888"
                 reg={false}
-                inputClassName={"white-input"}
-              ></Input>
+                inputClassName="white-input"
+              />
+
               <Input
                 reg={false}
                 name="password"
-                inputClassName={"white-input"}
-                className="mb-6"
-                Icon={Phone}
-                label="Password"
                 type="password"
+                autoComplete="current-password"
+                inputClassName="white-input"
+                className="mb-6"
+                Icon={Lock}
+                label="Password"
                 placeholder="Enter your password"
-              ></Input>
+              />
 
               <div className="flex justify-end">
                 <Link href={"/"} className="text-end text-secondary-60 mb-6">
@@ -161,32 +151,46 @@ export const LoginPage = () => {
                 reg={false}
                 name="phone"
                 className="mb-4"
-                label="Phone Number "
+                label="Phone Number"
+                autoComplete="tel"
                 Icon={Phone}
-                inputClassName={"white-input"}
-                type="number"
-                placeholder="+976 12345678"
-              ></Input>
+                inputClassName="white-input"
+                type="tel"
+                placeholder="+976 98028888"
+              />
+              <input
+                type="text"
+                name="fake-username"
+                autoComplete="username"
+                className="hidden"
+              />
               <Input
                 name="email"
-                className="mb-6"
-                inputClassName={"white-input"}
-                Icon={Phone}
+                type="email"
                 label="Email"
                 placeholder="info@infinite.com"
-                type="email"
+                autoComplete="new-email"
+                inputMode="email"
+                spellCheck={false}
+                autoCapitalize="none"
+                data-lpignore="true"
+                data-1p-ignore="true"
+                className="mb-6"
+                inputClassName="white-input"
+                Icon={Mail}
                 reg={false}
-              ></Input>
+              />
               <Input
                 name="username"
                 reg={false}
                 className="mb-6"
-                inputClassName={"white-input"}
-                Icon={Phone}
+                autoComplete="new-username"
+                inputClassName="white-input"
+                Icon={User}
                 label="Username"
                 placeholder="Name"
                 type="text"
-              ></Input>
+              />
               <p className="text-secondary-80 text-xl mb-6">
                 Sign in to continue your luxury experience
               </p>
@@ -194,18 +198,13 @@ export const LoginPage = () => {
                 reg={false}
                 name="password"
                 className="mb-6"
-                Icon={Phone}
-                inputClassName={"white-input"}
+                Icon={Lock}
+                autoComplete="current-password"
+                inputClassName="white-input"
                 label="Password"
                 placeholder="Enter your password"
                 type="password"
-              ></Input>
-
-              <div className="flex justify-end">
-                <Link href={"/"} className="text-end text-secondary-60 mb-6">
-                  Forgot password?
-                </Link>
-              </div>
+              />
             </div>
           )}
           <Button

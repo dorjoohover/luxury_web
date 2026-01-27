@@ -152,7 +152,7 @@ export const services: Service[] = [
   {
     status: SERVICE_STATUS.SOON,
     img: "/insurence.jpg",
-    name: "Automative Insurence",
+    name: "Automotive Insurance",
   },
 ];
 export const monthNames = {
